@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#09070f">
+<title>Jacks Music</title>
+<style>
+:root{--bg:#09070f;--panel:#15111f;--panel2:#21182e;--purple:#a855f7;--purple2:#7c3aed;--text:#f7f2ff;--muted:#aaa0b8}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -10%,#35145b 0,transparent 34%),var(--bg);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+.app{max-width:980px;margin:auto;padding:22px 18px 150px}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}.brand{font-weight:900;font-size:25px;letter-spacing:1px}.brand span{color:#c084fc}.tag{color:var(--muted);font-size:12px;margin-top:3px}.pill{border:1px solid #543276;color:#d8b4fe;border-radius:30px;padding:8px 12px;font-size:12px}
+.hero{background:linear-gradient(120deg,#26123b,#120e1b 70%);border:1px solid #38204e;border-radius:24px;padding:24px;display:flex;align-items:center;justify-content:space-between;gap:16px;overflow:hidden}.hero h1{font-size:clamp(26px,5vw,42px);line-height:1.05;margin:8px 0}.hero p{color:#c7b8d5;margin:0 0 18px}.eyebrow{color:#c084fc;text-transform:uppercase;letter-spacing:2px;font-size:11px;font-weight:700}.orb{width:130px;height:130px;flex:none;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e9d5ff,#a855f7 35%,#4c1d95 68%,#160c22);box-shadow:0 0 60px #9333ea66;display:grid;place-items:center;font-size:48px}
+button,.filebtn{background:var(--purple2);color:white;border:0;border-radius:13px;padding:12px 16px;font-weight:700;cursor:pointer}button.secondary{background:#2b2138;border:1px solid #49365e}button:active{transform:scale(.98)}
+.section{margin-top:26px}.sectionhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.section h2{font-size:18px;margin:0}.hint{color:var(--muted);font-size:12px}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:12px}.tool{background:var(--panel);border:1px solid #292033;border-radius:17px;padding:16px}.tool h3{margin:0 0 6px;font-size:15px}.tool p{margin:0 0 13px;color:var(--muted);font-size:12px}.tool input[type=url]{width:100%;background:#0d0a13;color:white;border:1px solid #44334f;border-radius:10px;padding:11px;margin-bottom:9px}
+input[type=file]{display:none}.tracklist{background:var(--panel);border:1px solid #292033;border-radius:17px;overflow:hidden}.empty{padding:24px;text-align:center;color:var(--muted)}.track{display:flex;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid #2a2233}.track:last-child{border:0}.cover{width:44px;height:44px;border-radius:11px;background:linear-gradient(135deg,#4c1d95,#c084fc);display:grid;place-items:center;font-size:20px;flex:none}.trackinfo{min-width:0;flex:1}.trackname{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tracksub{font-size:12px;color:var(--muted)}.track button{padding:8px 11px}
+.player{position:fixed;bottom:0;left:0;right:0;background:#100c18ee;backdrop-filter:blur(18px);border-top:1px solid #39264d;padding:13px max(18px,calc((100vw - 944px)/2));z-index:5}.now{display:flex;align-items:center;gap:12px}.now .trackinfo{flex:1}.controls{display:flex;align-items:center;gap:10px}.controls button{border-radius:50%;width:42px;height:42px;padding:0;font-size:17px}.controls .main{width:48px;height:48px;background:#c084fc;color:#160c22}.progress{width:100%;accent-color:#c084fc;margin:10px 0 0}.playerrow{display:flex;align-items:center;gap:14px}.time{font-size:10px;color:var(--muted);min-width:30px}
+@media(max-width:600px){.app{padding:17px 14px 160px}.hero{padding:20px}.orb{width:86px;height:86px;font-size:32px}.tools{grid-template-columns:1fr}.player{padding:12px 14px}.pill{display:none}}
+</style>
+</head>
+<body>
+<main class="app">
+  <header class="top"><div><div class="brand">JACKS <span>MUSIC</span></div><div class="tag">Your music. Your style.</div></div><div class="pill">✦ NO ADS</div></header>
+  <section class="hero"><div><div class="eyebrow">Welcome to your sound</div><h1>Feel the<br><span style="color:#c084fc">music.</span></h1><p>Your personal music space — online and offline.</p><label class="filebtn" for="files">＋ Add songs from phone</label><input id="files" type="file" accept="audio/*" multiple></div><div class="orb">♫</div></section>
+  <section class="section"><div class="sectionhead"><h2>Your music</h2><span class="hint" id="count">0 songs</span></div><div class="tracklist" id="tracks"><div class="empty">No songs added yet.<br>Choose music from your phone to get started.</div></div></section>
+  <section class="section"><div class="sectionhead"><h2>Add online audio</h2><span class="hint">Direct audio links</span></div><div class="tool"><h3>Play from an audio URL</h3><p>Paste a direct link to an audio file you are allowed to stream.</p><input id="url" type="url" placeholder="https://example.com/song.mp3"><button id="addUrl">Add online song</button></div></section>
+  <section class="section"><div class="sectionhead"><h2>About Jacks Music</h2></div><div class="tool"><h3>Black & Purple Edition</h3><p>No advertisements. Local songs play directly from your device. Online playback requires a direct audio link and an internet connection. Streaming services may require their own licensing and integration.</p></div></section>
+</main>
+<footer class="player">
+ <div class="playerrow"><div class="cover" id="nowcover">♫</div><div class="trackinfo"><div class="trackname" id="nowtitle">Choose a song</div><div class="tracksub" id="nowartist">Jacks Music</div></div><div class="controls"><button class="secondary" id="prev" aria-label="Previous">⏮</button><button class="main" id="toggle" aria-label="Play">▶</button><button class="secondary" id="next" aria-label="Next">⏭</button></div></div>
+ <div class="playerrow"><span class="time" id="elapsed">0:00</span><input class="progress" id="seek" type="range" min="0" max="100" value="0"><span class="time" id="duration">0:00</span></div>
+</footer>
+<audio id="audio"></audio>
+<script>
+const audio=document.getElementById('audio'), files=document.getElementById('files'), list=document.getElementById('tracks');
+let songs=[], current=-1;
+const $=id=>document.getElementById(id);
+function fmt(s){if(!isFinite(s))return '0:00';return Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0')}
+function render(){
+ $('count').textContent=songs.length+' song'+(songs.length===1?'':'s');
+ if(!songs.length){list.innerHTML='<div class="empty">No songs added yet.<br>Choose music from your phone to get started.</div>';return}
+ list.innerHTML='';
+ songs.forEach((s,i)=>{let row=document.createElement('div');row.className='track';
+ let cover=document.createElement('div');cover.className='cover';cover.textContent='♫';
+ let info=document.createElement('div');info.className='trackinfo';
+ let name=document.createElement('div');name.className='trackname';name.textContent=s.name;
+ let sub=document.createElement('div');sub.className='tracksub';sub.textContent=s.online?'Online audio':'On this device';
+ info.append(name,sub);let play=document.createElement('button');play.textContent=current===i&& !audio.paused?'Ⅱ':'▶';play.onclick=()=>playSong(i);
+ let fav=document.createElement('button');fav.className='secondary';fav.textContent=s.fav?'♥':'♡';fav.onclick=()=>{s.fav=!s.fav;render()};
+ row.append(cover,info,fav,play);list.append(row);
+ });
+}
+function playSong(i){if(i<0||i>=songs.length)return;current=i;audio.src=songs[i].src;audio.play().catch(()=>{});$('nowtitle').textContent=songs[i].name;$('nowartist').textContent=songs[i].online?'Online audio':'On this device';$('toggle').textContent='Ⅱ';render()}
+files.addEventListener('change',e=>{[...e.target.files].forEach(f=>songs.push({name:f.name.replace(/\.[^.]+$/,''),src:URL.createObjectURL(f),online:false,fav:false}));render();if(current<0&&songs.length)playSong(0);files.value=''});
+$('addUrl').onclick=()=>{let u=$('url').value.trim();if(!u)return;try{new URL(u)}catch{return alert('Please enter a valid URL.')}songs.push({name:u.split('/').pop().split('?')[0]||'Online audio',src:u,online:true,fav:false});$('url').value='';render();if(current<0)playSong(0)};
+$('toggle').onclick=()=>{if(current<0){if(songs.length)playSong(0);return}if(audio.paused){audio.play();$('toggle').textContent='Ⅱ'}else{audio.pause();$('toggle').textContent='▶'}};
+$('prev').onclick=()=>{if(songs.length)playSong((current-1+songs.length)%songs.length)};
+$('next').onclick=()=>{if(songs.length)playSong((current+1)%songs.length)};
+audio.addEventListener('timeupdate',()=>{$('seek').value=audio.duration?audio.currentTime/audio.duration*100:0;$('elapsed').textContent=fmt(audio.currentTime);$('duration').textContent=fmt(audio.duration)});
+$('seek').oninput=()=>{if(audio.duration)audio.currentTime=audio.duration*$('seek').value/100};
+audio.addEventListener('ended',()=>{if(songs.length)playSong((current+1)%songs.length)});
+</script>
+</body></html>
